@@ -1,7 +1,8 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from airboxhq import AsyncAirbox
+from standardwebhooks.webhooks import Webhook
 
 app = FastAPI()
 client = AsyncAirbox(api_key=os.environ["AIRBOX_API_KEY"])
@@ -16,3 +17,18 @@ async def send_text():
         idempotency_key="order-1042",
     )
     return data
+
+
+@app.post("/webhooks")
+async def webhook(request: Request):
+    signer = Webhook(os.environ["WEBHOOK_SECRET"])
+
+    try:
+        event = signer.verify(await request.body(), dict(request.headers))
+    except Exception:
+        return Response(status_code=400)
+
+    if event["type"] == "message.received":
+        print(event["data"]["from"], event["data"].get("text", {}).get("body"))
+
+    return Response(status_code=200)

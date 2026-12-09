@@ -1,6 +1,6 @@
 # Airbox FastAPI example
 
-Send WhatsApp and Instagram messages with [Airbox](https://airbox.kz/en) from a FastAPI route: one REST API for both. The example sends on WhatsApp. To send on Instagram, set `channel` to `instagram` and `to` to the `from` of the customer's message.
+Send and receive WhatsApp and Instagram messages with [Airbox](https://airboxhq.dev) from a FastAPI route: one REST API for both. The example sends on WhatsApp. To send on Instagram, set `channel` to `instagram` and `to` to the `from` of the customer's message.
 
 ## Run it
 
@@ -25,9 +25,13 @@ Then send a message:
 curl -X POST http://127.0.0.1:8000/send-text
 ```
 
+## Receive webhooks
+
+Customers' replies come to `/webhooks`. On the Webhook page of your Airbox account set `https://<your-host>/webhooks`, then copy the signing secret into `WEBHOOK_SECRET` in the environment. The route is in `main.py`. It checks the signature and prints each message.
+
 ## Docs
 
-The [docs](https://airbox.kz/en/docs) cover every call, and [llms-full.txt](https://airbox.kz/llms-full.txt) gives a coding agent the whole API in one file.
+The [docs](https://airboxhq.dev/docs) cover every call, and [llms-full.txt](https://airboxhq.dev/llms-full.txt) gives a coding agent the whole API in one file.
 
 ## License
 
