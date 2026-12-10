@@ -1,8 +1,7 @@
 import os
 
 from fastapi import FastAPI, Request, Response
-from airboxhq import AsyncAirbox
-from standardwebhooks.webhooks import Webhook
+from airboxhq import AsyncAirbox, MessageReceivedEvent, WebhookVerificationError, verify_webhook
 
 app = FastAPI()
 client = AsyncAirbox(api_key=os.environ["AIRBOX_API_KEY"])
@@ -21,14 +20,12 @@ async def send_text():
 
 @app.post("/webhooks")
 async def webhook(request: Request):
-    signer = Webhook(os.environ["WEBHOOK_SECRET"])
-
     try:
-        event = signer.verify(await request.body(), dict(request.headers))
-    except Exception:
+        event = verify_webhook(await request.body(), request.headers)
+    except WebhookVerificationError:
         return Response(status_code=400)
 
-    if event["type"] == "message.received":
-        print(event["data"]["from"], event["data"].get("text", {}).get("body"))
+    if isinstance(event, MessageReceivedEvent):
+        print(event.data["from"], event.data.get("text", {}).get("body"))
 
     return Response(status_code=200)

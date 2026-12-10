@@ -4,7 +4,7 @@ Send and receive WhatsApp and Instagram messages with [Airbox](https://airboxhq.
 
 ## Run it
 
-1. Get a test key: sign up at [app.airbox.kz/signup](https://app.airbox.kz/signup). A test key sends to a simulator, so nothing reaches a real phone.
+1. Get a test key: sign up at [app.airboxhq.dev/signup](https://app.airboxhq.dev/signup). A test key sends to a simulator, so nothing reaches a real phone.
 2. Put it in the environment:
 
    ```bash
@@ -27,7 +27,7 @@ curl -X POST http://127.0.0.1:8000/send-text
 
 ## Receive webhooks
 
-Customers' replies come to `/webhooks`. On the Webhook page of your Airbox account set `https://<your-host>/webhooks`, then copy the signing secret into `WEBHOOK_SECRET` in the environment. The route is in `main.py`. It checks the signature and prints each message.
+Customers' replies come to `/webhooks`. On the Webhook page of your Airbox account set `https://<your-host>/webhooks`, then copy the signing secret into `AIRBOX_WEBHOOK_SECRET` in the environment. The route is in `main.py`. It checks the signature with the SDK and prints each message.
 
 ## Docs
 
