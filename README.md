@@ -33,6 +33,12 @@ Customers' replies come to `/webhooks`. On the Webhook page of your Airbox accou
 
 The [docs](https://airboxhq.dev/docs) cover every call, and [llms-full.txt](https://airboxhq.dev/llms-full.txt) gives a coding agent the whole API in one file.
 
+- [Quickstart](https://airboxhq.dev/docs/quickstart) and [test mode](https://airboxhq.dev/docs/test-mode).
+- [The Python SDK's page](https://airboxhq.dev/docs/sdks/python): every call with its endpoint.
+- [Airbox for FastAPI](https://airboxhq.dev/for/fastapi).
+- [Webhooks](https://airboxhq.dev/docs/webhooks): events, signatures and retries.
+- [Connecting a client](https://airboxhq.dev/docs/connecting).
+
 ## License
 
 MIT
